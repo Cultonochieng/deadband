@@ -1,0 +1,34 @@
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+*_key.json
+.nym/
+nym-client-storage/
+
+# Rust build outputs
+/target/
+**/*.rs.bk
+
+# Erlang/OTP Rebar3 build outputs
+otp/_build/
+otp/erl_crash.dump
+otp/*.beam
+
+# Hardhat & Solidity outputs
+contracts/node_modules/
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+contracts/deployments.local.json
+
+# Web frontend outputs
+web/node_modules/
+web/dist/
+web/coverage/
+
+# Local captures and scratch outputs
+audit_screens/
+*.log
+.DS_Store
