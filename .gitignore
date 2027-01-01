@@ -27,6 +27,7 @@ contracts/deployments.local.json
 web/node_modules/
 web/dist/
 web/coverage/
+*.tsbuildinfo
 
 # Local captures and scratch outputs
 audit_screens/
