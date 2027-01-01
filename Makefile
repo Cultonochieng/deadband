@@ -1,15 +1,17 @@
+CARGO_FLAGS ?=
+
 .PHONY: test build-wasm build-rust test-otp test-contracts test-web audit start-daemon
 
 build-wasm:
-	cargo build --release --target wasm32-unknown-unknown -p deadband-wasm --offline
+	RUSTFLAGS="--remap-path-prefix=$(HOME)=/workspace" cargo build --release --target wasm32-unknown-unknown -p deadband-wasm $(CARGO_FLAGS)
 	mkdir -p web/public
 	cp target/wasm32-unknown-unknown/release/deadband_wasm.wasm web/public/deadband_crypto.wasm
 
 build-rust: build-wasm
-	cargo build --release -p deadband-nym-port --offline
+	cargo build --release -p deadband-nym-port $(CARGO_FLAGS)
 
 test-rust:
-	cargo test --workspace --offline
+	cargo test --workspace $(CARGO_FLAGS)
 
 test-otp:
 	cd otp && rebar3 eunit

@@ -208,8 +208,8 @@ resolve_port_binary() ->
                 os:getenv("DEADBAND_NYM_PORT_BIN"),
                 "../target/release/deadband-nym-port",
                 "../target/debug/deadband-nym-port",
-                "/home/culton/Projects/deadband/target/release/deadband-nym-port",
-                "/home/culton/Projects/deadband/target/debug/deadband-nym-port"
+                "target/release/deadband-nym-port",
+                "target/debug/deadband-nym-port"
             ],
             find_executable(Candidates);
         BinPath when is_list(BinPath) ->

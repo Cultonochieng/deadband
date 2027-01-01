@@ -7,18 +7,24 @@
 
 import { existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-// Reuse installed playwright-core from existing workspace if present
-const { chromium } = require('/home/culton/Projects/pactline-studio/node_modules/playwright-core');
+const pwPath = process.env.PLAYWRIGHT_MODULE_PATH || 'playwright-core';
+const { chromium } = require(pwPath);
 
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const URL = process.env.DEADBAND_URL || 'http://127.0.0.1:4173/';
-const OUT_DIR = resolve('/home/culton/Projects/deadband/audit_screens');
+const OUT_DIR = resolve(ROOT, 'audit_screens');
 const CHROME_CANDIDATES = [
   process.env.PLAYWRIGHT_CHROME_PATH,
-  '/home/culton/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome',
-  '/home/culton/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell',
+  resolve(homedir(), '.cache/ms-playwright/chromium-1200/chrome-linux64/chrome'),
+  resolve(
+    homedir(),
+    '.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell',
+  ),
 ].filter(Boolean);
 const EXECUTABLE_PATH = CHROME_CANDIDATES.find((p) => existsSync(p));
 mkdirSync(OUT_DIR, { recursive: true });

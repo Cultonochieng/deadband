@@ -2,6 +2,8 @@
 
 Deadband is a fail-closed RPC de-correlation engine and zero-gas confidential settlement stack for BNB Smart Chain. It pairs an Erlang/OTP 27 supervision tree with a Rust `nym-sdk` Sphinx circuit worker, a browser WebAssembly stealth cryptography kernel, and Zama `ERC-7984` confidential token contracts.
 
+Interactive web console: https://cultonochieng.github.io/deadband/
+
 ## What breaks confidential transfers today
 
 Encrypting a token amount on-chain with Zama FHE or routing funds to an `EIP-5564` stealth address solves only half of the problem. Two operational leaks still expose users within seconds:

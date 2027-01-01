@@ -10,7 +10,7 @@ import struct
 import subprocess
 import sys
 
-ROOT = Path("/home/culton/Projects/deadband")
+ROOT = Path(__file__).resolve().parents[1]
 PORT_BIN = (
     ROOT / "target" / "release" / "deadband-nym-port"
     if (ROOT / "target" / "release" / "deadband-nym-port").is_file()
