@@ -1,0 +1,36 @@
+{application, deadband_beam, [
+    {description, "Deadband OTP 27 anti-correlation mixnet supervisor and zero-gas relayer"},
+    {vsn, "0.1.0"},
+    {registered, [
+        deadband_sup,
+        deadband_rate_limiter,
+        deadband_circuit_pool,
+        deadband_addr_router,
+        deadband_epoch_sched,
+        deadband_http_srv
+    ]},
+    {mod, {deadband_beam_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        asn1,
+        public_key,
+        ssl,
+        inets
+    ]},
+    {env, [
+        {http_port, 8787},
+        {circuit_count, 3},
+        {poisson_mean_ms, 180},
+        {cover_interval_ms, 1200},
+        {nym_mode, <<"sim-sphinx">>},
+        {port_binary, undefined},
+        {upstreams, [
+            <<"https://bsc-testnet-rpc.publicnode.com">>,
+            <<"https://data-seed-prebsc-1-s1.bnbchain.org:8545">>,
+            <<"https://data-seed-prebsc-2-s1.bnbchain.org:8545">>
+        ]}
+    ]},
+    {modules, []}
+]}.

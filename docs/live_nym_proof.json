@@ -1,0 +1,38 @@
+{
+  "verified_at_utc": "2027-01-01T06:19:18.314310+00:00",
+  "binary": "target/release/deadband-nym-port",
+  "mode": "live-nym",
+  "ping": {
+    "circuit_id": 0,
+    "clearnet_bytes_leaked": 0,
+    "id": 1,
+    "mode": "live-nym",
+    "nym_address": "BaAf8WHMSr3crP2AKQ8ydN7cX9iaTWibuwepZ7iWargw.65GfL65inBivHzSw8qm3dz9qHMsAJ7ymqpsytG4L1bXv@H7GQSo9LVdYy3LaKJT8jmAKYBxjD83yDYs3CrVgtVzyL",
+    "ok": true,
+    "sphinx_packet_bytes": 2413,
+    "transport": "nym-sdk-1.21-live-sphinx"
+  },
+  "sphinx_routed_rpc": {
+    "circuit_id": 0,
+    "clearnet_bytes_leaked": 0,
+    "id": 2,
+    "nym_address": "BaAf8WHMSr3crP2AKQ8ydN7cX9iaTWibuwepZ7iWargw.65GfL65inBivHzSw8qm3dz9qHMsAJ7ymqpsytG4L1bXv@H7GQSo9LVdYy3LaKJT8jmAKYBxjD83yDYs3CrVgtVzyL",
+    "ok": true,
+    "rpc_response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": "0x61"
+    },
+    "sphinx_packet_bytes": 2413,
+    "transport": "nym-sdk-1.21-live-sphinx",
+    "upstream": "https://bsc-testnet-rpc.publicnode.com"
+  },
+  "clearnet_leak_probe": {
+    "attempted_url": "https://bsc-testnet-rpc.publicnode.com",
+    "blocked": true,
+    "clearnet_bytes_leaked": 0,
+    "error": "FAIL_CLOSED_CLEARNET_BLOCKED:https://bsc-testnet-rpc.publicnode.com",
+    "id": 3,
+    "ok": false
+  }
+}
